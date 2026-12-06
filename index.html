@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños - Nueva Aventura</title>
+  <style>
+    :root{
+      --bg1:#ff9a62;
+      --bg2:#ff5f6d;
+      --bg3:#7b61ff;
+      --ink:#1f2440;
+      --paper:#fffaf2;
+      --paper-2:#fff3dd;
+      --accent:#00c2a8;
+      --gold:#ffcd4b;
+      --line:rgba(31,36,64,.12);
+      --shadow:0 20px 45px rgba(31,36,64,.18);
+      --radius:28px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.28) 0 6%, transparent 7%),
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,.24) 0 5%, transparent 6%),
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,.18) 0 4%, transparent 5%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 48%, var(--bg3));
+      overflow-x:hidden;
+    }
+
+    .sky-deco span{
+      position:fixed;
+      width:12px;height:12px;
+      background:rgba(255,255,255,.9);
+      border-radius:50%;
+      filter: blur(.2px);
+      animation: float 7s ease-in-out infinite;
+      opacity:.75;
+      z-index:0;
+    }
+    .sky-deco span:nth-child(1){top:10%; left:7%; animation-duration:6s}
+    .sky-deco span:nth-child(2){top:22%; left:88%; width:16px;height:16px; animation-duration:8s}
+    .sky-deco span:nth-child(3){top:62%; left:11%; width:8px;height:8px; animation-duration:5.5s}
+    .sky-deco span:nth-child(4){top:76%; left:84%; width:10px;height:10px; animation-duration:7.8s}
+    .sky-deco span:nth-child(5){top:40%; left:4%; width:14px;height:14px; animation-duration:6.7s}
+    .sky-deco span:nth-child(6){top:13%; left:52%; width:10px;height:10px; animation-duration:7.2s}
+
+    .page{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:42px 18px;
+      position:relative;
+      z-index:1;
+    }
+
+    .card{
+      width:min(1120px, 100%);
+      background:rgba(255,250,242,.82);
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(255,255,255,.55);
+      border-radius:34px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .topbar{
+      padding:16px 22px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      background:rgba(255,255,255,.45);
+      border-bottom:1px solid rgba(31,36,64,.08);
+    }
+    .dot{width:12px;height:12px;border-radius:50%}
+    .dot.red{background:#ff6b6b}
+    .dot.yellow{background:#ffd166}
+    .dot.green{background:#06d6a0}
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap:22px;
+      padding:28px;
+    }
+
+    .left, .right{min-width:0}
+
+    .stamp-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-bottom:16px;
+    }
+    .stamp{
+      padding:8px 14px;
+      border:2px dashed rgba(31,36,64,.2);
+      border-radius:999px;
+      background:rgba(255,255,255,.65);
+      font-size:.86rem;
+      font-weight:700;
+      letter-spacing:.4px;
+      transform:rotate(-2deg);
+    }
+    .stamp:nth-child(2){transform:rotate(2deg)}
+    .stamp:nth-child(3){transform:rotate(-3deg)}
+
+    h1{
+      margin:6px 0 14px;
+      font-size:clamp(2.3rem, 4vw, 4.2rem);
+      line-height:.95;
+      letter-spacing:-1.7px;
+    }
+    h1 .tiny{display:block;font-size:.35em;letter-spacing:2px;text-transform:uppercase;color:#594b8a;margin-bottom:10px}
+    h1 .color{background:linear-gradient(90deg, #ff5f6d, #ff8a00, #7b61ff); -webkit-background-clip:text; background-clip:text; color:transparent}
+
+    .subtitle{
+      font-size:1.08rem;
+      line-height:1.75;
+      max-width:62ch;
+      margin-bottom:20px;
+    }
+
+    .boarding-pass{
+      background:linear-gradient(135deg, #fff 0%, #fff5de 100%);
+      border-radius:24px;
+      padding:18px;
+      display:grid;
+      grid-template-columns: 1.2fr auto 1fr;
+      gap:18px;
+      align-items:center;
+      border:1px solid rgba(31,36,64,.08);
+      box-shadow:0 12px 24px rgba(31,36,64,.08);
+      position:relative;
+      overflow:hidden;
+    }
+    .boarding-pass::before,
+    .boarding-pass::after{
+      content:"";
+      position:absolute;
+      top:50%; transform:translateY(-50%);
+      width:22px;height:22px;border-radius:50%;
+      background:rgba(255,154,98,.35);
+    }
+    .boarding-pass::before{left:-11px}
+    .boarding-pass::after{right:-11px}
+    .bp-label{font-size:.78rem; text-transform:uppercase; letter-spacing:1.2px; opacity:.7; font-weight:700}
+    .bp-big{font-size:1.55rem; font-weight:900; margin-top:3px}
+    .plane-line{
+      text-align:center;
+      font-weight:900;
+      color:#7b61ff;
+      font-size:1.8rem;
+      position:relative;
+    }
+    .plane-line::before,
+    .plane-line::after{
+      content:""; position:absolute; top:50%; width:70px; height:2px; background:repeating-linear-gradient(90deg, rgba(123,97,255,.8) 0 10px, transparent 10px 18px);
+    }
+    .plane-line::before{right:100%; margin-right:10px}
+    .plane-line::after{left:100%; margin-left:10px}
+
+    .cta-row{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+    button{
+      border:none;
+      cursor:pointer;
+      border-radius:999px;
+      padding:14px 22px;
+      font-size:1rem;
+      font-weight:800;
+      transition:transform .2s ease, box-shadow .25s ease, background .25s ease;
+    }
+    button:hover{transform:translateY(-2px)}
+    .primary{
+      color:#fff;
+      background:linear-gradient(135deg, #ff7a18, #ff4d6d);
+      box-shadow:0 12px 24px rgba(255,77,109,.28);
+    }
+    .secondary{
+      color:var(--ink);
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(31,36,64,.08);
+    }
+
+    .travel-board{
+      background:linear-gradient(180deg, rgba(255,255,255,.68), rgba(255,255,255,.42));
+      border-radius:30px;
+      padding:20px;
+      min-height:100%;
+      border:1px solid rgba(255,255,255,.55);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .sun{
+      position:absolute;
+      top:30px; right:34px;
+      width:88px; height:88px; border-radius:50%;
+      background:radial-gradient(circle, #ffe066 0 42%, #ffb347 43% 68%, rgba(255,179,71,.22) 69% 100%);
+      box-shadow:0 0 0 16px rgba(255,224,102,.18), 0 0 36px rgba(255,179,71,.28);
+    }
+
+    .postcards{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      margin-top:14px;
+      position:relative;
+      z-index:1;
+    }
+
+    .polaroid{
+      background:#fff;
+      border-radius:18px;
+      padding:12px 12px 20px;
+      box-shadow:0 12px 24px rgba(31,36,64,.12);
+      transform:rotate(-2deg);
+      position:relative;
+    }
+    .polaroid:nth-child(2){transform:rotate(3deg)}
+    .photo {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 12px;
+        display: block;
+        margin: auto;
+    }
+    .photo.mountain::before{
+      content:"";
+      position:absolute; inset:auto 0 0 0; height:72%;
+      background:
+        linear-gradient(135deg, transparent 47%, #426c5d 48% 60%, transparent 61%) left bottom/50% 100% no-repeat,
+        linear-gradient(45deg, transparent 42%, #355246 43% 63%, transparent 64%) center bottom/65% 100% no-repeat,
+        linear-gradient(135deg, transparent 43%, #5d8f77 44% 60%, transparent 61%) right bottom/55% 100% no-repeat;
+    }
+    .photo.mountain::after{
+      content:"";
+      position:absolute; left:0; right:0; bottom:0; height:34%;
+      background:linear-gradient(180deg, #7cc07b, #4a8b5a);
+    }
+    .photo.beach{
+      background:linear-gradient(180deg, #77dcff 0 42%, #c9f4ff 43% 55%, #ffe8a8 56% 75%, #39bca0 76% 100%);
+    }
+    .photo.beach::before{
+      content:"";
+      position:absolute; right:18px; bottom:40px; width:7px; height:60px; background:#7b4b2e; border-radius:7px;
+      box-shadow:-12px 8px 0 0 #7b4b2e;
+    }
+    .photo.beach::after{
+      content:"";
+      position:absolute; right:0; bottom:76px; width:120px; height:72px;
+      background:
+        radial-gradient(circle at 70% 100%, #1f9f85 0 8px, transparent 9px),
+        radial-gradient(circle at 20% 100%, #2eb49d 0 10px, transparent 11px),
+        radial-gradient(circle at 50% 100%, #3cbda5 0 12px, transparent 13px),
+        radial-gradient(circle at 85% 100%, #2faa93 0 9px, transparent 10px);
+      opacity:.9;
+    }
+    .caption{
+      text-align:center;
+      font-family:"Trebuchet MS", sans-serif;
+      margin-top:11px;
+      font-weight:700;
+      color:#5e5578;
+    }
+
+    .route-box{
+      margin-top:18px;
+      background:rgba(255,255,255,.82);
+      border:1px solid rgba(31,36,64,.08);
+      border-radius:22px;
+      padding:18px;
+      position:relative;
+    }
+    .route-title{font-size:.87rem; text-transform:uppercase; letter-spacing:1.3px; font-weight:800; color:#5e5578; margin-bottom:10px}
+    .route-line{
+      position:relative;
+      height:58px;
+    }
+    .route-line::before{
+      content:"";
+      position:absolute; left:18px; right:18px; top:50%; height:3px;
+      transform:translateY(-50%);
+      background:repeating-linear-gradient(90deg, #ff8a00 0 12px, transparent 12px 20px);
+      border-radius:999px;
+    }
+    .pin{
+      position:absolute; top:50%; transform:translate(-50%, -50%);
+      width:74px; text-align:center; font-size:.82rem; font-weight:800;
+    }
+    .pin .icon{font-size:1.5rem; display:block}
+    .pin.start{left:14%}
+    .pin.mid{left:50%}
+    .pin.end{left:86%}
+
+    .suitcase{
+      margin-top:18px;
+      border-radius:24px;
+      background:linear-gradient(180deg, #272d53, #1c2140);
+      color:#fff;
+      overflow:hidden;
+      box-shadow:0 14px 28px rgba(31,36,64,.22);
+    }
+    .suitcase-top{
+      padding:14px 18px;
+      display:flex; justify-content:space-between; align-items:center;
+      background:linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .tag{
+      background:linear-gradient(135deg, #00c2a8, #5ce1e6);
+      color:#10303a;
+      font-weight:900;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:.82rem;
+    }
+    .suitcase-inside{
+      display:none;
+      padding:18px;
+      animation:fadeUp .45s ease;
+    }
+    .suitcase.open .suitcase-inside{display:block}
+    .ticket-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    .mini-ticket{
+      background:linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:18px;
+      padding:14px;
+      min-height:106px;
+    }
+    .mini-ticket strong{display:block; font-size:1.02rem; margin:6px 0}
+
+    .footer-note{
+      padding:0 28px 28px;
+    }
+    .quote{
+      background:rgba(255,255,255,.55);
+      border-radius:22px;
+      padding:18px 20px;
+      font-size:1rem;
+      line-height:1.8;
+      border:1px solid rgba(31,36,64,.08);
+    }
+
+    .hidden-message{
+      display:none;
+      margin-top:14px;
+      background:linear-gradient(135deg, #fff0be, #ffe2d1);
+      border-left:6px solid #ff8a00;
+      border-radius:18px;
+      padding:16px 18px;
+      line-height:1.7;
+      animation:fadeUp .4s ease;
+      box-shadow:0 10px 24px rgba(31,36,64,.08);
+    }
+    .hidden-message.show{display:block}
+
+    .confetti{
+      position:fixed;
+      top:-12px;
+      width:12px;
+      height:18px;
+      opacity:.95;
+      z-index:999;
+      animation:fall linear forwards;
+      border-radius:3px;
+      pointer-events:none;
+    }
+
+    @keyframes fall{
+      to{ transform:translateY(110vh) rotate(720deg); opacity:1; }
+    }
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+    }
+    @keyframes fadeUp{
+      from{opacity:0; transform:translateY(10px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr}
+      .plane-line::before,.plane-line::after{width:34px}
+    }
+    @media (max-width: 640px){
+      .card{border-radius:24px}
+      .hero{padding:18px}
+      .postcards, .ticket-grid{grid-template-columns:1fr}
+      .boarding-pass{grid-template-columns:1fr; text-align:center}
+      .plane-line::before,.plane-line::after{display:none}
+      .route-line{height:120px}
+      .route-line::before{top:18px; bottom:18px; left:50%; right:auto; width:3px; height:auto; transform:translateX(-50%); background:repeating-linear-gradient(180deg, #ff8a00 0 12px, transparent 12px 20px)}
+      .pin{left:50% !important; width:120px}
+      .pin.start{top:18%}
+      .pin.mid{top:50%}
+      .pin.end{top:82%}
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-deco" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="page">
+    <section class="card">
+      <div class="topbar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+
+      <div class="hero">
+        <div class="left">
+          <div class="stamp-row">
+            <span class="stamp">20 AÑOS</span>
+            <span class="stamp">MODO VIAJERO</span>
+            <span class="stamp">NUEVA AVENTURA</span>
+          </div>
+
+          <h1>
+            <span class="tiny">Cumpleaños especial</span>
+            <span class="color">Feliz 20, Hermano</span><br>
+            <span>que empiece el viaje</span>
+          </h1>
+
+          <p class="subtitle">
+            Para alguien que no nació para quedarse quieto. Esta página está hecha como una mezcla de postal,
+            pase de abordar y recuerdo de viaje: más fresca, más alegre y con ese espíritu de salir,
+            conocer lugares y seguir juntando historias.
+          </p>
+
+          <div class="boarding-pass">
+            <div>
+              <div class="bp-label">Salida</div>
+              <div class="bp-big">19 Años</div>
+              <div>Última parada superada</div>
+            </div>
+            <div class="plane-line">✈</div>
+            <div>
+              <div class="bp-label">Destino</div>
+              <div class="bp-big">20 Años</div>
+              <div>Temporada de nuevas rutas</div>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button class="primary" id="showMessage">Abrir mensaje especial</button>
+            <button class="secondary" id="launchConfetti">Celebrar ahora</button>
+          </div>
+
+          <div class="hidden-message" id="messageBox">
+            <strong>Mensaje para el cumpleañero:</strong><br>
+            Hermano, que estos 20 te traigan buenos momentos, viajes inesperados, planes que sí se cumplan y personas que sumen.
+            Que nunca te falten las ganas de salir, explorar y disfrutar cada aventura. Sigue coleccionando rutas,
+            risas y recuerdos. <strong>Lo mejor del viaje apenas empieza.</strong>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="travel-board">
+            <div class="sun"></div>
+
+            <div class="postcards">
+            <div class="polaroid">
+                <img src="image/amigo.jpeg" class="photo" alt="Recuerdo de viaje">
+                <div class="caption">Uno con si mismo</div>
+            </div>
+              <div class="polaroid">
+                  <img src="image/amigos.jpeg" class="photo" alt="Foto de viaje">
+                  <div class="caption">Momentos inolvidables</div>
+              </div>    
+            </div>
+
+            <div class="route-box">
+              <div class="route-title">Ruta del año 20</div>
+              <div class="route-line">
+                <div class="pin start"><span class="icon">📍</span>Inicio</div>
+                <div class="pin mid"><span class="icon">🧭</span>Aventuras</div>
+                <div class="pin end"><span class="icon">🎉</span>Celebración</div>
+              </div>
+            </div>
+
+            <div class="suitcase" id="suitcase">
+              <div class="suitcase-top">
+                <div>
+                  <strong>Maleta del cumpleañero</strong><br>
+                  <small>Haz clic para abrir la sorpresa</small>
+                </div>
+                <button class="secondary" id="openSuitcase" style="padding:10px 16px">Abrir</button>
+              </div>
+              <div class="suitcase-inside">
+                <div>Dentro de esta maleta vienen cargados:</div>
+                <div class="ticket-grid">
+                  <div class="mini-ticket">
+                    <span class="bp-label" style="color:#9fe8dc">Equipaje esencial</span>
+                    <strong>Risas + amigos</strong>
+                    <div>Para que cualquier salida termine siendo memorable.</div>
+                  </div>
+                  <div class="mini-ticket">
+                    <span class="bp-label" style="color:#9fe8dc">Destino recomendado</span>
+                    <strong>Donde haya aventura</strong>
+                    <div>Carretera, playa, sierra o ciudad: tú decides la ruta.</div>
+                  </div>
+                  <div class="mini-ticket">
+                    <span class="bp-label" style="color:#9fe8dc">Vale especial</span>
+                    <strong>1 próximo viaje pendiente</strong>
+                    <div>Canjeable por una escapada con buenos recuerdos.</div>
+                  </div>
+                  <div class="mini-ticket">
+                    <span class="bp-label" style="color:#9fe8dc">Objetivo del año</span>
+                    <strong>Vivir más</strong>
+                    <div>Menos rutina, más anécdotas para contar.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <div class="quote">
+          <strong>Dedicatoria:</strong> Feliz cumpleaños, Taylor. Ya son 20, y eso merece celebrarse a lo grande. 
+          Que este nuevo año te traiga buena vibra, nuevas rutas, momentos inolvidables y muchas razones para seguir saliendo a descubrir el mundo.
+          <strong>Que no falten los viajes, la música, las fotos, los planes improvisados y que el pasado no afecte el presente</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const msgBtn = document.getElementById('showMessage');
+    const launchBtn = document.getElementById('launchConfetti');
+    const box = document.getElementById('messageBox');
+    const suitcase = document.getElementById('suitcase');
+    const openSuitcase = document.getElementById('openSuitcase');
+
+    msgBtn.addEventListener('click', () => {
+      box.classList.toggle('show');
+      msgBtn.textContent = box.classList.contains('show') ? 'Ocultar mensaje' : 'Abrir mensaje especial';
+      confettiBurst(26);
+    });
+
+    launchBtn.addEventListener('click', () => confettiBurst(40));
+
+    openSuitcase.addEventListener('click', () => {
+      suitcase.classList.toggle('open');
+      openSuitcase.textContent = suitcase.classList.contains('open') ? 'Cerrar' : 'Abrir';
+      if (suitcase.classList.contains('open')) confettiBurst(18);
+    });
+
+    function confettiBurst(count = 30){
+      const colors = ['#ff5f6d','#ffd166','#06d6a0','#7b61ff','#00c2a8','#ff8a00'];
+      for(let i=0; i<count; i++){
+        const conf = document.createElement('span');
+        conf.className = 'confetti';
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.background = colors[Math.floor(Math.random()*colors.length)];
+        conf.style.animationDuration = (Math.random()*2 + 2.8) + 's';
+        conf.style.transform = `translateY(0) rotate(${Math.random()*120}deg)`;
+        conf.style.width = (8 + Math.random()*8) + 'px';
+        conf.style.height = (10 + Math.random()*12) + 'px';
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 5000);
+      }
+    }
+
+    setTimeout(() => confettiBurst(22), 500);
+  </script>
+</body>
+</html>
